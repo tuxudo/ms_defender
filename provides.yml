@@ -1,4 +1,3 @@
-icon: fa-shield
 client_tabs:
     ms_defender:
         view: ms_defender_tab
