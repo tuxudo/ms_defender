@@ -1,4 +1,4 @@
-i18n_title: ms_defender.report_title
+i18n_title: ms_defender.title
 js_link: module/ms_defender/js/ms_defender
 not_null_column: engine_version
 table:
@@ -10,7 +10,7 @@ table:
     -
         column: reportdata.serial_number
         i18n_header: serial
-    - {i18n_header: ms_defender.healthy, column: ms_defender.healthy, formatter: binaryYesNo}
+    - {i18n_header: ms_defender.healthy, column: ms_defender.healthy, formatter: binaryYesNo, filter: msDefenderHealthyFilter}
     - {i18n_header: ms_defender.engine_version, column: ms_defender.engine_version}
     - {i18n_header: ms_defender.definitions_updated, column: ms_defender.definitions_updated, formatter: ms_defenderTimestampToMoment}
     - {i18n_header: ms_defender.definitions_version, column: ms_defender.definitions_version}
