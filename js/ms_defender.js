@@ -8,3 +8,13 @@ var ms_defenderTimestampToMoment = function(col, row){
         cell.text("")
     }
 }
+
+var msDefenderHealthyFilter = function(col, d){
+    if (d.search.value == 'ms_defender_healthy') {
+        d.columns[col].search.value = '= 1';
+        d.search.value = '';
+    } else if (d.search.value == 'ms_defender_unhealthy') {
+        d.columns[col].search.value = '= 0';
+        d.search.value = '';
+    }
+}

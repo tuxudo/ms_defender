@@ -1,4 +1,4 @@
-<h2 data-i18n="ms_defender.title"></h2>
+<h2><span data-i18n="ms_defender.title"></span></h2>
 <div id="ms_defender-tab"></div>
 
 <div id="ms_defender-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
