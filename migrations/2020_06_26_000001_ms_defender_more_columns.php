@@ -15,15 +15,20 @@ class MsDefenderMoreColumns extends Migration
             $table->renameColumn('engine_version', 'app_version');
         });
 
-        // Get list of existing indexes
-        $sm = $capsule::schema()->getConnection()->getDoctrineSchemaManager();
-        $indexesFound = $sm->listTableDetails('ms_defender');
+        try {
+            // Get list of existing indexes
+            $sm = $capsule::schema()->getConnection()->getDoctrineSchemaManager();
+            $indexesFound = $sm->listTableDetails('ms_defender');
 
-        // Drop old engine_version index
-        if ($indexesFound->hasIndex('ms_defender_engine_version_index')) {
-            $capsule::schema()->table('ms_defender', function (Blueprint $table) {
-                $table->dropIndex('ms_defender_engine_version_index');
-            });
+            // Drop old engine_version index
+            if ($indexesFound->hasIndex('ms_defender_engine_version_index')) {
+                $capsule::schema()->table('ms_defender', function (Blueprint $table) {
+                    $table->dropIndex('ms_defender_engine_version_index');
+                });
+            }
+
+        } catch (Exception $e) {
+            print_r("Unsupported, continuing...");
         }
 
         $capsule::schema()->table($this->tableName, function (Blueprint $table) {
@@ -33,14 +38,24 @@ class MsDefenderMoreColumns extends Migration
 
             $table->index('real_time_protection_subsystem');
             $table->index('cloud_auto_sample_submission_consent');
-            $table->index('engine_version');
         });
 
-        // Add index if it doesn't exist
-        if (! $indexesFound->hasIndex('ms_defender_app_version_index')) {
-            $capsule::schema()->table('ms_defender', function (Blueprint $table) {
-                $table->index('app_version');
+
+        try{
+
+            $capsule::schema()->table($this->tableName, function (Blueprint $table) {
+                $table->index('engine_version');
             });
+
+            
+            // Add index if it doesn't exist
+            if (! $indexesFound->hasIndex('ms_defender_app_version_index')) {
+                $capsule::schema()->table('ms_defender', function (Blueprint $table) {
+                    $table->index('app_version');
+                });
+            }
+        } catch (Exception $e) {
+            print_r("Unsupported, continuing...");
         }
     }
     
