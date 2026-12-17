@@ -28,7 +28,7 @@ class MsDefenderMoreColumns extends Migration
             }
 
         } catch (Exception $e) {
-            print_r("Unsupported, continuing...");
+            ;
         }
 
         $capsule::schema()->table($this->tableName, function (Blueprint $table) {
@@ -55,7 +55,7 @@ class MsDefenderMoreColumns extends Migration
                 });
             }
         } catch (Exception $e) {
-            print_r("Unsupported, continuing...");
+            ;
         }
     }
     
