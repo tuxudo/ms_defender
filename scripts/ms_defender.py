@@ -9,7 +9,6 @@ import string
 import datetime
 import time
 
-
 def get_mdatp_data():
 
     cmd = ['/usr/local/bin/mdatp', 'health']
@@ -103,7 +102,6 @@ def get_mdatp_data():
             out['release_ring'] = remove_all('"', item.split(" : ")[1].strip())
     return out
 
-
 def to_bool(s):
     if s == True or "true" in s or "enabled" in s:
         return 1
@@ -129,13 +127,11 @@ def main():
     result = get_mdatp_data()
 
     # Write results to cache
+
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'ms_defender.plist')
-    try:
-        plistlib.writePlist(result, output_plist)
-    except:
-        with open(output_plist, 'wb') as fp:
-            plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
+    with open(output_plist, 'wb') as fp:
+        plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
 #    print plistlib.writePlistToString(result)
 
 if __name__ == "__main__":
